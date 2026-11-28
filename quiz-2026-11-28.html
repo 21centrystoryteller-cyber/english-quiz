@@ -65,11 +65,22 @@ function esc(s){
 
 function norm(s){
   return (s||'').toLowerCase()
-    .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[^a-z0-9' ]/g, ' ')
-    .replace(/'/g, '')
+    .replace(/[\u2018\u2019\u201a\u201b\u2032\u2035\u02bc\uff07`']/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function canon(s){
+  return norm(s)
+    .replace(/\b(i|you|we|they|he|she|it|that|there|here|who|what)\s+(ll|will)\b/g, '$1ll')
+    .replace(/\b(it|that|he|she|there|here|who|what)\s+(s|is)\b/g, '$1s')
+    .replace(/\b(you|we|they)\s+(re|are)\b/g, '$1re')
+    .replace(/\b(i|you|we|they)\s+(ve|have)\b/g, '$1ve')
+    .replace(/\b(do|does|did|is|are|was|were|have|has|had|would|could|should)\s+(n\s*t|not)\b/g, '$1nt')
+    .replace(/\b(will\s+not|won\s+t)\b/g, 'wont')
+    .replace(/\b(can\s+not|cannot|can\s+t)\b/g, 'cant')
+    .replace(/\blet\s+(s|us)\b/g, 'lets');
 }
 
 function doneCount(){ return Object.keys(S.firstDone).length; }
@@ -128,7 +139,7 @@ function answer(q, choice){
     });
   } else {
     var inp2 = document.getElementById('answer');
-    ok = norm(q.en).length > 0 && norm(inp2.value) === norm(q.en);
+    ok = canon(q.en).length > 0 && canon(inp2.value) === canon(q.en);
     inp2.readOnly = true;
     inp2.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
   }
