@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영어 퀴즈 · 2026-12-05</title>
+<style>
+:root{--bg:#12141a;--card:#1b1f28;--line:#2b3140;--fg:#eef1f6;--dim:#9aa4b6;--accent:#7cc4ff;--ok:#3ddc97;--bad:#ff7a85}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:19px;margin:6px 0 4px;font-weight:700}
+.sub{color:var(--dim);font-size:13px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:16px 0 20px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.meta{display:flex;justify-content:space-between;color:var(--dim);font-size:12.5px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ko{font-size:22px;font-weight:700;letter-spacing:-.2px;margin:2px 0 14px}
+.qtag{display:inline-block;font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin-bottom:10px}
+.hint{color:var(--dim);font-size:13px;margin-bottom:10px}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px 15px;background:#222836;color:var(--fg);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.opt:active{background:#2a3142}
+.opt.ok{border-color:var(--ok);background:#17342a}
+.opt.bad{border-color:var(--bad);background:#3a1d23}
+.opt:disabled{cursor:default;opacity:.95}
+input[type=text]{width:100%;padding:14px 15px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#222836;color:var(--fg);outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+.primary{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#0b1017;font-weight:700;font-size:15.5px}
+.ghost{width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:15px}
+.fb{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+.fb .res{font-weight:700;margin-bottom:8px}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.en{font-size:17px;font-weight:600;margin:6px 0}
+.note{color:var(--dim);font-size:13px;margin-top:6px}
+.score{font-size:44px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px}
+ul.review{list-style:none;padding:0;margin:14px 0 0}
+ul.review li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0}
+ul.review .ren{font-weight:600}
+ul.review .rko{color:var(--dim);font-size:13.5px;margin-top:2px}
+footer{color:var(--dim);font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>영어 퀴즈 · 2026-12-05</h1>
+<div class="sub">네이티브력 300 30문장 · 한국어 뜻 → 영어</div>
+<div id="app"></div>
+<footer>한국어 뜻을 보고 영어 문장을 맞혀 보세요. 틀린 문장은 뒤에서 다시 나와요.</footer>
+</div>
+<script>
+var QUIZ = {"date": "2026-12-05", "source": "네이티브력 300 · 최근 7일 복습 40문장 우선", "questions": [{"id": "040", "en": "I think you should get a second opinion.", "ko": "다른 사람 의견도 한번 들어보는 게 좋겠어.", "note": "second opinion = 다른 이의 의견", "type": "mc", "options": ["I was ripped off.", "How old do you think I am?", "I think you should get a second opinion.", "I've been trying to reach you."]}, {"id": "016", "en": "I'll keep you posted on that.", "ko": "그건 계속 알려줄게.", "note": "keep someone posted = 계속 상황을 알려주다", "type": "mc", "options": ["I'll keep you posted on that.", "You've got to bite the bullet.", "He's lying through his teeth.", "I leaned on him."]}, {"id": "014", "en": "It works for me.", "ko": "나는 그게 괜찮아.", "note": "works for me = 나한테 맞다", "type": "type"}, {"id": "035", "en": "Cut me some slack.", "ko": "좀 봐줘.", "note": "cut someone some slack = 봐주다, 너그럽게 대하다", "type": "type"}, {"id": "031", "en": "Don't bottle up your feelings.", "ko": "감정을 속에 쌓아두지 마.", "note": "bottle up = 감정을 억누르다", "type": "mc", "options": ["Don't keep me waiting.", "What's the occasion?", "What's in a name?", "Don't bottle up your feelings."]}, {"id": "011", "en": "How did your summer project go?", "ko": "여름 프로젝트는 어떻게 됐어?", "note": "", "type": "mc", "options": ["It's a no-brainer.", "It was put on ice.", "I don't buy it.", "How did your summer project go?"]}, {"id": "012", "en": "I ended up becoming an English teacher.", "ko": "결국 영어 선생님이 됐어.", "note": "end up ~ing = 결국 ~하게 되다", "type": "mc", "options": ["I ended up becoming an English teacher.", "Don't be that way.", "We'll chew the fat.", "That cracked me up!"]}, {"id": "033", "en": "You're growing on me.", "ko": "너를 점점 좋아하게 돼.", "note": "grow on someone = 점점 좋아지다", "type": "type"}, {"id": "041", "en": "You are second to none!", "ko": "너는 따라올 사람이 없어!", "note": "second to none = 최고의", "type": "mc", "options": ["I was ripped off.", "It's on the house.", "I would go on a spending spree.", "You are second to none!"]}, {"id": "042", "en": "Don't pull my leg.", "ko": "놀리지 마.", "note": "pull someone's leg = 놀리다", "type": "type"}, {"id": "039", "en": "It's on the house.", "ko": "서비스야(공짜야).", "note": "on the house = 점포가 대접하는", "type": "type"}, {"id": "037", "en": "I couldn't agree more.", "ko": "전적으로 동의해.", "note": "couldn't agree more = 매우 동의하다", "type": "type"}, {"id": "017", "en": "That's close enough.", "ko": "그 정도면 충분히 가까워.", "note": "", "type": "type"}, {"id": "020", "en": "I'll get right on it.", "ko": "바로 착수할게.", "note": "get right on it = 즉시 시작하다", "type": "type"}, {"id": "036", "en": "That would be the best case scenario.", "ko": "그게 최상의 시나리오지.", "note": "best case scenario = 최상의 경우", "type": "mc", "options": ["It was put on ice.", "We cry wolf a lot.", "It's on the house.", "That would be the best case scenario."]}, {"id": "025", "en": "What took you so long?", "ko": "왜 이렇게 늦었어?", "note": "", "type": "mc", "options": ["Please spread the word.", "What took you so long?", "We have to address the problem.", "He's milking it."]}, {"id": "021", "en": "It's as good as new.", "ko": "새것이나 다름없어.", "note": "as good as new = 새것처럼 멀쩡하다", "type": "mc", "options": ["It's as good as new.", "I don't buy it.", "What do you have in mind?", "You're so corny."]}, {"id": "013", "en": "I'll take over.", "ko": "내가 이어받을게.", "note": "take over = 인계받다", "type": "type"}, {"id": "032", "en": "It's hard to come by.", "ko": "구하기가 쉽지 않아.", "note": "come by = 입수하다, 구하다", "type": "mc", "options": ["Hear me out.", "I have butterflies in my stomach.", "It blows me away.", "It's hard to come by."]}, {"id": "018", "en": "It's worth doing the right thing.", "ko": "옳은 일을 하는 건 그만한 가치가 있어.", "note": "worth ~ing = ~할 가치가 있다", "type": "mc", "options": ["It's worth doing the right thing.", "I would go on a spending spree.", "How are you holding up?", "Suit yourself!"]}, {"id": "019", "en": "I'll take that as a compliment.", "ko": "그건 칭찬으로 받아들일게.", "note": "take ~ as a compliment = ~을 칭찬으로 여기다", "type": "mc", "options": ["What brought you here?", "Your eyes are bigger than your stomach.", "I'll take that as a compliment.", "I'm susceptible to it."]}, {"id": "023", "en": "That's typical of you.", "ko": "너답다.", "note": "typical of ~ = ~다운, ~에게 흔한", "type": "type"}, {"id": "043", "en": "Cat got your tongue?", "ko": "왜 말이 없어?", "note": "cat got your tongue = 왜 말을 못 하니", "type": "type"}, {"id": "015", "en": "I'll take one for the team.", "ko": "팀을 위해 내가 총대 멜게.", "note": "take one for the team = 팀을 위해 손해를 감수하다", "type": "mc", "options": ["The damage is done.", "We went the extra mile.", "He knows his stuff.", "I'll take one for the team."]}, {"id": "038", "en": "I've got a memory like a sieve.", "ko": "나는 기억력이 완전히 체 같아.", "note": "memory like a sieve = 기억력이 나쁘다", "type": "mc", "options": ["I've got a memory like a sieve.", "Don't be that way.", "It'll do the trick.", "We all have to pitch in."]}, {"id": "045", "en": "Let's just keep it between us.", "ko": "우리 둘만 아는 걸로 하자.", "note": "", "type": "mc", "options": ["Don't spill the beans.", "Let's just keep it between us.", "He is down to earth.", "It's on the house."]}, {"id": "034", "en": "I burnt the midnight oil.", "ko": "밤새 일했어.", "note": "burn the midnight oil = 밤늦게까지 일하다", "type": "mc", "options": ["It's no wonder you think that.", "I burnt the midnight oil.", "He clammed up.", "I put my family first."]}, {"id": "024", "en": "You look after yourself.", "ko": "몸조심해.", "note": "look after oneself = 몸 돌보다", "type": "type"}, {"id": "022", "en": "They have a lot in common.", "ko": "그 둘은 공통점이 많아.", "note": "", "type": "mc", "options": ["She was thirsty.", "They have a lot in common.", "Don't make a big deal.", "I give you my word."]}, {"id": "044", "en": "You have lost the plot.", "ko": "너 요즘 완전히 흐름을 놓쳤어.", "note": "lose the plot = 상황 파악을 놓치다", "type": "mc", "options": ["I'm salty.", "It's no wonder you think that.", "You have lost the plot.", "It quickly went viral."]}]};
+var app = document.getElementById('app');
+var S = {queue:[], answered:false, firstDone:{}, firstWrong:{}, missed:{}, tries:{}};
+
+function init(){
+  S.queue = QUIZ.questions.map(function(_, i){ return i; });
+  S.answered = false; S.firstDone = {}; S.firstWrong = {}; S.missed = {}; S.tries = {};
+  render();
+}
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function norm(s){
+  return (s||'').toLowerCase()
+    .replace(/[\u2018\u2019\u201a\u201b\u2032\u2035\u02bc\uff07`']/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function canon(s){
+  return norm(s)
+    .replace(/\b(will\s+not|won\s+t)\b/g, 'wont')
+    .replace(/\b(can\s+not|cannot|can\s+t)\b/g, 'cant')
+    .replace(/\b(do|does|did|is|are|was|were|have|has|had|would|could|should|must|need)\s+(n\s*t|not)\b/g, '$1nt')
+    .replace(/\b(i|you|we|they|he|she|it|that|there|here|who|what)ll\s+not\b/g, '$1 wont')
+    .replace(/\b(it|that|he|she|there|here|who|what)s\s+not\b/g, '$1 isnt')
+    .replace(/\b(you|we|they)re\s+not\b/g, '$1 arent')
+    .replace(/\b(i|you|we|they)ve\s+not\b/g, '$1 havent')
+    .replace(/\b(i)\s+(m|am)\s+(n\s*t|not)\b/g, '$1m not')
+    .replace(/\b(i|you|we|they|he|she|it|that|there|here|who|what)\s+(ll|will)\b/g, '$1ll')
+    .replace(/\b(it|that|he|she|there|here|who|what)\s+(s|is)\b/g, '$1s')
+    .replace(/\b(you|we|they)\s+(re|are)\b/g, '$1re')
+    .replace(/\b(i|you|we|they)\s+(ve|have)\b/g, '$1ve')
+    .replace(/\b(i)\s+(m|am)\b/g, '$1m')
+    .replace(/\blet\s+(s|us)\b/g, 'lets');
+}
+
+function doneCount(){ return Object.keys(S.firstDone).length; }
+function rightCount(){ return doneCount() - Object.keys(S.firstWrong).length; }
+
+function render(){
+  if(S.queue.length === 0){ return renderEnd(); }
+  var q = QUIZ.questions[S.queue[0]];
+  var total = QUIZ.questions.length;
+  var pct = Math.round(doneCount() / total * 100);
+  var html = '<div class="meta"><span>남은 문장 ' + S.queue.length + '개</span><span>정답 ' + rightCount() + ' · ' + doneCount() + '/' + total + '</span></div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="card"><div class="ko">' + esc(q.ko) + '</div>';
+  if(q.type === 'mc'){
+    html += '<div class="qtag">4지선다</div>';
+    q.options.forEach(function(o, i){
+      html += '<button type="button" class="opt" data-i="' + i + '">' + esc(o) + '</button>';
+    });
+  } else {
+    var words = q.en.trim().split(/\s+/).length;
+    html += '<div class="qtag">직접 입력</div>' +
+      '<div class="hint">영어 ' + words + '단어 · 첫 글자 “' + esc(q.en.trim().charAt(0)) + '” · 대소문자·마침표는 상관없어요</div>' +
+      '<input type="text" id="answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어 문장을 입력">' +
+      '<button type="button" class="primary" id="check">확인</button>';
+  }
+  html += '<div id="fb"></div></div>';
+  app.innerHTML = html;
+
+  if(q.type === 'mc'){
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){
+      b.addEventListener('click', function(){ answer(q, b.getAttribute('data-i')); });
+    });
+  } else {
+    var inp = document.getElementById('answer');
+    document.getElementById('check').addEventListener('click', function(){ answer(q, null); });
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); answer(q, null); }
+    });
+    inp.focus();
+  }
+  S.answered = false;
+}
+
+function answer(q, choice){
+  if(S.answered) return;
+  S.answered = true;
+  var ok;
+  if(q.type === 'mc'){
+    var picked = q.options[Number(choice)];
+    ok = picked === q.en;
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function(b){
+      var v = q.options[Number(b.getAttribute('data-i'))];
+      b.disabled = true;
+      if(v === q.en){ b.classList.add('ok'); }
+      else if(Number(b.getAttribute('data-i')) === Number(choice)){ b.classList.add('bad'); }
+    });
+  } else {
+    var inp2 = document.getElementById('answer');
+    ok = canon(q.en).length > 0 && canon(inp2.value) === canon(q.en);
+    inp2.readOnly = true;
+    inp2.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)';
+  }
+  var n = (S.tries[q.id] || 0) + 1;
+  S.tries[q.id] = n;
+  if(n === 1){ S.firstDone[q.id] = true; if(!ok){ S.firstWrong[q.id] = true; } }
+  if(!ok){ S.missed[q.id] = true; }
+  var again = !ok && n < 3;
+
+  var fb = document.getElementById('fb');
+  fb.innerHTML = '<div class="fb"><div class="res ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '정답이에요' : '아쉬워요') + '</div>' +
+    '<div class="en">' + esc(q.en) + '</div>' +
+    (q.note ? '<div class="note">' + esc(q.note) + '</div>' : '') +
+    '<button type="button" class="primary" id="next">' + (again ? '다음 (이 문장은 뒤에 다시 나와요)' : '다음') + '</button></div>';
+  document.getElementById('next').addEventListener('click', function(){ next(q, n, again); });
+}
+
+function next(q, n, again){
+  S.queue.shift();
+  if(again){
+    var at = Math.min(S.queue.length, 3 + Math.floor(Math.random() * 3));
+    S.queue.splice(at, 0, QUIZ.questions.indexOf(q));
+  }
+  render();
+}
+
+function renderEnd(){
+  var total = QUIZ.questions.length;
+  var right = rightCount();
+  var pct = Math.round(right / total * 100);
+  var missed = QUIZ.questions.filter(function(q){ return S.missed[q.id]; });
+  var html = '<div class="card"><div class="sub">첫 시도 정답</div>' +
+    '<div class="score">' + right + ' / ' + total + '</div>' +
+    '<div class="sub">' + pct + '% · 이번 주 ' + total + '문장</div>' +
+    '<button type="button" class="primary" id="again">다시 풀기</button></div>';
+  if(missed.length){
+    html += '<div style="font-size:16px;font-weight:700;margin:26px 0 0">복습할 문장 ' + missed.length + '개</div><ul class="review">';
+    missed.forEach(function(q){
+      html += '<li><div class="ren">' + esc(q.en) + '</div><div class="rko">' + esc(q.ko) + '</div></li>';
+    });
+    html += '</ul>';
+  } else {
+    html += '<p class="hint" style="margin-top:20px">틀린 문장이 없어요. 이번 주는 완벽합니다.</p>';
+  }
+  html += '<div class="sub" style="margin-top:22px;text-align:center">' + esc(QUIZ.date) + ' · ' + esc(QUIZ.source) + '</div>';
+  app.innerHTML = html;
+  document.getElementById('again').addEventListener('click', init);
+}
+
+init();
+</script>
+</body>
+</html>
